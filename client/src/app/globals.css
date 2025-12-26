@@ -1,0 +1,254 @@
+@import "tailwindcss";
+
+/* -------------------------------------------------------
+   1) Theme tokens (Light is default, Dark overrides)
+   Toggle by adding/removing `theme-dark` on <html>.
+------------------------------------------------------- */
+
+:root {
+  --background: oklch(98.5% 0.002 247.839);
+  --foreground: oklch(21% 0.034 264.665);
+
+  --muted: oklch(96.7% 0.003 264.542);
+  --muted-foreground: oklch(55.1% 0.027 264.364);
+
+  --border: oklch(92.8% 0.006 264.531);
+  --accent: oklch(93.2% 0.032 255.585);
+  --primary: oklch(54.6% 0.245 262.881);
+
+  --destructive: oklch(63.7% 0.237 25.331);
+  --destructive-foreground: oklch(97.1% 0.013 17.38);
+
+  --card-shadow: 0 6px 18px rgba(0,0,0,.12);
+}
+
+.theme-dark {
+  --background: oklch(21% 0.034 264.665);
+  --foreground: oklch(98.5% 0.002 247.839);
+
+  --muted: oklch(27.8% 0.033 256.848);
+  --muted-foreground: oklch(70.7% 0.022 261.325);
+
+  --border: oklch(37.3% 0.034 259.733);
+  --accent: oklch(37.9% 0.146 265.522);
+  --primary: oklch(70.7% 0.165 254.624);
+
+  --destructive: oklch(57.7% 0.245 27.325);
+  --destructive-foreground: oklch(97.1% 0.013 17.38);
+
+  --card-shadow-dark: 0 4px 14px rgba(0,0,0,.55);
+}
+
+/* -------------------------------------------------------
+   2) Expose tokens to Tailwind utilities (v4)
+   This enables classes like bg-background, text-foreground, border-border, etc.
+------------------------------------------------------- */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-primary: var(--primary);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+}
+
+@layer components {
+  .card-elev {
+    box-shadow: var(--card-shadow);
+  }
+
+  html.theme-dark .card-elev {
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.199),
+      var(--card-shadow-dark);
+  }
+}
+
+/* -------------------------------------------------------
+   3) Base styles (no @apply needed)
+------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-color: var(--border);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* -------------------------------------------------------
+   4) MUI DataGrid theme overrides (NO sx needed)
+   Add className="themed-datagrid" to any <DataGrid />
+------------------------------------------------------- */
+
+/* Put variables on the root element that has BOTH classes:
+   class="MuiDataGrid-root themed-datagrid ..."
+*/
+.MuiDataGrid-root.themed-datagrid {
+  /* --- DataGrid CSS vars (newer MUI versions rely on these) --- */
+  --DataGrid-containerBackground: var(--background);
+  --DataGrid-pinnedBackground: var(--background);
+  --DataGrid-rowBorderColor: var(--border);
+  --DataGrid-cellBorderColor: var(--border);
+
+  /* header */
+  --DataGrid-headerBackground: var(--muted);
+  --DataGrid-headerTextColor: var(--foreground);
+
+  /* hover/selection */
+  --DataGrid-rowHoverBackground: var(--accent);
+  --DataGrid-rowSelectedBackground: var(--accent);
+
+  /* text */
+  --DataGrid-textColor: var(--foreground);
+  --DataGrid-secondaryTextColor: var(--muted-foreground);
+
+  /* checkbox/icon accent */
+  --DataGrid-iconColor: var(--muted-foreground);
+  --DataGrid-accentColor: var(--primary);
+
+  background-color: var(--background) !important;
+  color: var(--foreground) !important;
+}
+
+/* ✅ Force “white surface” layers to use background */
+.MuiDataGrid-root.themed-datagrid .MuiDataGrid-main,
+.MuiDataGrid-root.themed-datagrid .MuiDataGrid-virtualScroller,
+.MuiDataGrid-root.themed-datagrid .MuiDataGrid-virtualScrollerContent,
+.MuiDataGrid-root.themed-datagrid .MuiDataGrid-virtualScrollerRenderZone,
+.MuiDataGrid-root.themed-datagrid .MuiDataGrid-filler,
+.MuiDataGrid-root.themed-datagrid .MuiDataGrid-overlay,
+.MuiDataGrid-root.themed-datagrid .MuiDataGrid-footerContainer {
+  background-color: var(--background) !important;
+}
+
+/* -------------------------------------------------------
+   HEADER (background + text + icons)
+------------------------------------------------------- */
+
+/* Ensure all header “containers” get the muted background */
+.MuiDataGrid-root.themed-datagrid .MuiDataGrid-columnHeaders,
+.MuiDataGrid-root.themed-datagrid .MuiDataGrid-columnHeader,
+.MuiDataGrid-root.themed-datagrid .MuiDataGrid-columnHeaderDraggableContainer,
+.MuiDataGrid-root.themed-datagrid .MuiDataGrid-columnHeaderTitleContainer,
+.MuiDataGrid-root.themed-datagrid .MuiDataGrid-columnHeaderTitleContainerContent {
+  background-color: var(--background) !important;
+}
+
+/* Header label text (fixes washed-out/low-opacity title) */
+.MuiDataGrid-root.themed-datagrid .MuiDataGrid-columnHeaderTitle {
+  color: var(--foreground) !important;
+  font-weight: 400;
+}
+
+/* Header icons (sort/menu/separator/svg) */
+.MuiDataGrid-root.themed-datagrid .MuiDataGrid-sortIcon,
+.MuiDataGrid-root.themed-datagrid .MuiDataGrid-menuIconButton,
+.MuiDataGrid-root.themed-datagrid .MuiDataGrid-iconSeparator,
+.MuiDataGrid-root.themed-datagrid .MuiDataGrid-columnHeader .MuiSvgIcon-root {
+  color: var(--muted-foreground) !important;
+}
+
+.MuiDataGrid-root.themed-datagrid .MuiDataGrid-columnHeader:hover .MuiIconButton-root,
+.MuiDataGrid-root.themed-datagrid .MuiDataGrid-columnHeaders:hover .MuiIconButton-root {
+  background-color: transparent !important; /* or var(--accent) */
+}
+
+/* -------------------------------------------------------
+   BORDERS / ROW STATES
+------------------------------------------------------- */
+
+.MuiDataGrid-root.themed-datagrid .MuiDataGrid-cell,
+.MuiDataGrid-root.themed-datagrid .MuiDataGrid-row {
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.MuiDataGrid-root.themed-datagrid .MuiDataGrid-columnSeparator {
+  color: var(--border) !important;
+  opacity: 0.2;
+}
+
+/* Hover + selected rows */
+.MuiDataGrid-root.themed-datagrid .MuiDataGrid-row:hover {
+  background-color: var(--accent) !important;
+}
+
+.MuiDataGrid-root.themed-datagrid .MuiDataGrid-row.Mui-selected,
+.MuiDataGrid-root.themed-datagrid .MuiDataGrid-row.Mui-selected:hover {
+  background-color: var(--accent) !important;
+}
+
+/* -------------------------------------------------------
+   TEXT COLORS (cells, overlays, footer)
+------------------------------------------------------- */
+
+.MuiDataGrid-root.themed-datagrid .MuiDataGrid-cellContent,
+.MuiDataGrid-root.themed-datagrid .MuiDataGrid-cell {
+  color: var(--foreground) !important;
+}
+
+/* placeholder / “no rows” / overlay text */
+.MuiDataGrid-root.themed-datagrid .MuiDataGrid-overlay,
+.MuiDataGrid-root.themed-datagrid .MuiDataGrid-overlayWrapper,
+.MuiDataGrid-root.themed-datagrid .MuiDataGrid-overlayWrapperInner {
+  color: var(--muted-foreground) !important;
+}
+
+/* footer / pagination */
+.MuiDataGrid-root.themed-datagrid .MuiDataGrid-footerContainer {
+  border-top: 1px solid var(--border) !important;
+  color: var(--foreground) !important;
+}
+
+.MuiDataGrid-root.themed-datagrid .MuiTablePagination-root,
+.MuiDataGrid-root.themed-datagrid .MuiTablePagination-selectLabel,
+.MuiDataGrid-root.themed-datagrid .MuiTablePagination-displayedRows,
+.MuiDataGrid-root.themed-datagrid .MuiTablePagination-toolbar {
+  color: var(--muted-foreground) !important;
+}
+
+/* -------------------------------------------------------
+   ICONS + CHECKBOX
+------------------------------------------------------- */
+
+.MuiDataGrid-root.themed-datagrid .MuiCheckbox-root {
+  color: var(--muted-foreground) !important;
+}
+
+.MuiDataGrid-root.themed-datagrid .MuiCheckbox-root.Mui-checked {
+  color: var(--primary) !important;
+}
+
+.MuiDataGrid-root.themed-datagrid .MuiIconButton-root:hover {
+  background-color: transparent !important;
+}
+
+.MuiDataGrid-root.themed-datagrid .MuiIconButton-root.Mui-disabled {
+  opacity: 0.5;
+}
+
+/* Keyboard focus outline */
+.MuiDataGrid-root.themed-datagrid .MuiDataGrid-cell:focus,
+.MuiDataGrid-root.themed-datagrid .MuiDataGrid-columnHeader:focus,
+.MuiDataGrid-root.themed-datagrid .MuiDataGrid-cell:focus-within,
+.MuiDataGrid-root.themed-datagrid .MuiDataGrid-columnHeader:focus-within {
+  outline: 2px solid var(--primary) !important;
+  outline-offset: -2px;
+}

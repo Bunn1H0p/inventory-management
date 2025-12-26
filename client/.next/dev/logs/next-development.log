@@ -1,0 +1,135 @@
+[00:00:01.173] Server  LOG     ✓ Ready in 970ms
+[00:00:10.911] Browser WARN    Image with src "http://localhost:3000/next.svg" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[00:01:48.419] Server  LOG     ✓ Compiled in 538ms
+[00:02:12.643] Server  LOG     ✓ Compiled in 50ms
+[00:05:21.336] Server  LOG     ✓ Compiled in 72ms
+[00:12:34.924] Server  LOG     ✓ Compiled in 106ms
+[00:12:43.942] Browser WARN    Image with src "http://localhost:3000/next.svg" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[00:12:52.023] Server  LOG     ✓ Compiled in 51ms
+[00:14:10.429] Server  LOG     ✓ Compiled in 59ms
+[00:14:19.975] Browser WARN    Image with src "http://localhost:3000/next.svg" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[00:14:38.201] Server  LOG     ✓ Compiled in 154ms
+[00:14:39.111] Browser ERROR   ./src/app/globals.css
+Error evaluating Node.js code
+CssSyntaxError: /Users/homefolder/my-programs/inventory-management/client/src/app/globals.css:167:1: Unclosed block
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Parser.unclosedBlock (turbopack:///[project]/node_modules/postcss/lib/parser.js:575:22)]
+    [at Parser.endFile (turbopack:///[project]/node_modules/postcss/lib/parser.js:335:35)]
+    [at Parser.parse (turbopack:///[project]/node_modules/postcss/lib/parser.js:476:10)]
+    [at parse (turbopack:///[project]/node_modules/postcss/lib/parse.js:11:12)]
+    [at new LazyResult (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:165:16)]
+    [at Processor.process (turbopack:///[project]/node_modules/postcss/lib/processor.js:53:14)]
+    [at transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:51)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:92:29)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:115:11)]
+
+Import trace:
+  Client Component Browser:
+    ./src/app/globals.css [Client Component Browser]
+    ./src/app/layout.tsx [Server Component]
+[00:15:00.589] Server  LOG     ✓ Compiled in 70ms
+[00:15:06.915] Server  LOG     ✓ Compiled in 70ms
+[00:15:11.639] Server  LOG     ✓ Compiled in 55ms
+[00:15:15.729] Server  LOG     ✓ Compiled in 66ms
+[00:15:19.566] Server  LOG     ✓ Compiled in 57ms
+[00:15:30.127] Server  LOG     ✓ Compiled in 54ms
+[00:21:55.423] Server  LOG     ✓ Compiled in 59ms
+[00:22:07.942] Server  LOG     ✓ Compiled in 75ms
+[00:22:28.974] Server  LOG     ✓ Compiled in 57ms
+[00:22:40.790] Server  LOG     ✓ Compiled in 66ms
+[00:23:24.547] Server  LOG     ✓ Compiled in 176ms
+[00:58:21.458] Server  LOG     ✓ Compiled in 204ms
+[00:59:02.522] Server  LOG     ✓ Compiled in 48ms
+[00:59:18.370] Server  LOG     ✓ Compiled in 31ms
+[01:01:02.833] Server  LOG     ✓ Compiled in 74ms
+[01:01:13.489] Server  LOG     ✓ Compiled in 20ms
+[01:01:35.609] Server  LOG     ✓ Compiled in 40ms
+[01:01:43.098] Server  LOG     ✓ Compiled in 33ms
+[01:05:12.814] Server  LOG     ✓ Compiled in 106ms
+[01:10:32.378] Server  LOG     ✓ Compiled in 88ms
+[01:10:58.928] Server  LOG     ✓ Compiled in 56ms
+[01:11:16.847] Server  LOG     ✓ Compiled in 100ms
+[01:11:27.852] Browser WARN    Image with src "http://localhost:3000/next.svg" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[01:14:36.421] Server  LOG     ✓ Compiled in 130ms
+[01:14:51.185] Server  LOG     ✓ Compiled in 64ms
+[01:14:57.624] Server  LOG     ✓ Compiled in 46ms
+[01:15:14.891] Server  LOG     ✓ Compiled in 53ms
+[01:15:24.981] Server  LOG     ✓ Compiled in 55ms
+[01:15:29.755] Server  LOG     ✓ Compiled in 48ms
+[01:15:43.602] Server  LOG     ✓ Compiled in 62ms
+[01:16:54.200] Server  LOG     ✓ Compiled in 91ms
+[01:17:25.505] Server  LOG     ✓ Compiled in 47ms
+[01:17:42.646] Server  LOG     ✓ Compiled in 25ms
+[01:17:56.594] Server  LOG     ✓ Compiled in 30ms
+[01:18:26.439] Server  LOG     ✓ Compiled in 34ms
+[01:18:41.693] Server  LOG     ✓ Compiled in 25ms
+[01:18:47.789] Server  LOG     ✓ Compiled in 32ms
+[01:20:00.895] Server  LOG     ✓ Compiled in 99ms
+[01:21:08.381] Server  LOG     ✓ Compiled in 40ms
+[01:21:15.210] Server  LOG     ✓ Compiled in 14ms
+[01:21:37.936] Server  LOG     ✓ Compiled in 13ms
+[01:21:51.331] Server  LOG     ✓ Compiled in 28ms
+[01:21:58.651] Server  LOG     ✓ Compiled in 24ms
+[01:23:34.383] Server  LOG     ✓ Compiled in 33ms
+[01:23:43.332] Server  LOG     ✓ Compiled in 27ms
+[01:23:51.805] Server  LOG     ✓ Compiled in 25ms
+[01:26:20.553] Server  LOG     ✓ Compiled in 168ms
+[01:26:30.295] Browser WARN    Image with src "http://localhost:3000/next.svg" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[01:26:54.864] Server  LOG     ✓ Compiled in 29ms
+[01:27:36.222] Server  LOG     ✓ Compiled in 71ms
+[01:28:48.034] Server  LOG     ✓ Compiled in 40ms
+[01:29:03.864] Server  LOG     ✓ Compiled in 25ms
+[01:29:38.816] Server  LOG     ✓ Compiled in 39ms
+[01:30:37.702] Server  LOG     ✓ Compiled in 82ms
+[01:31:10.638] Server  LOG     ✓ Compiled in 42ms
+[01:32:14.432] Server  LOG     ✓ Compiled in 65ms
+[01:32:21.700] Server  LOG     ✓ Compiled in 39ms
+[01:32:35.657] Server  LOG     ✓ Compiled in 36ms
+[01:34:38.992] Server  LOG     ✓ Compiled in 87ms
+[01:34:49.298] Server  LOG     ✓ Compiled in 45ms
+[01:35:04.951] Server  LOG     ✓ Compiled in 32ms
+[01:35:52.547] Server  LOG     ✓ Compiled in 32ms
+[01:36:28.466] Server  LOG     ✓ Compiled in 21ms
+[01:36:58.915] Server  LOG     ✓ Compiled in 29ms
+[01:37:14.917] Server  LOG     ✓ Compiled in 24ms
+[01:45:28.821] Server  LOG     ✓ Compiled in 587ms
+[01:45:28.962] Browser ERROR   ./src/app/expenses/page.tsx:199:24
+Parsing ecmascript source code failed
+  197 |               <Tooltip />
+  198 |               <Legend />
+> 199 |             </PieChart>
+      |                        ^
+> 200 |           </ResponsiveContainer>
+      | ^^^^^^^^^^^
+  201 |         </div>
+  202 |       </div>
+  203 |     </div>
+
+Expected '</', got 'jsx text (
+          )'
+[01:47:41.267] Server  LOG     ✓ Compiled in 173ms
+[01:47:42.499] Server  LOG     ✓ Compiled in 40ms
+[01:47:47.577] Browser WARN    Image with src "http://localhost:3000/next.svg" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[01:49:00.028] Server  LOG     ✓ Compiled in 81ms
+[01:49:50.450] Server  LOG     ✓ Compiled in 45ms
+[01:50:39.636] Server  LOG     ✓ Compiled in 49ms
+[01:52:49.047] Server  LOG     ✓ Compiled in 94ms
+[01:55:30.024] Browser ERROR   Received NaN for the `%s` attribute. If this is expected, cast the value to a string. value
+[37:59:34.827] Browser WARN    Image with src "http://localhost:3000/next.svg" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[38:00:17.879] Server  LOG     ✓ Compiled in 296ms
+[38:00:25.935] Browser WARN    Image with src "http://localhost:3000/next.svg" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[38:00:40.958] Server  LOG     ✓ Compiled in 33ms
+[38:00:45.087] Server  LOG     ✓ Compiled in 35ms
+[38:00:51.081] Server  LOG     ✓ Compiled in 44ms
+[38:01:00.507] Server  LOG     ✓ Compiled in 36ms
+[38:01:46.025] Server  LOG     ✓ Compiled in 30ms
+[38:02:07.184] Server  LOG     ✓ Compiled in 32ms
+[38:02:23.630] Server  LOG     ✓ Compiled in 30ms
+[38:03:14.920] Server  LOG     ✓ Compiled in 48ms
+[38:03:20.283] Server  LOG     ✓ Compiled in 22ms
+[38:03:34.893] Server  LOG     ✓ Compiled in 21ms
+[106:50:41.414] Browser WARN    ImmutableStateInvariantMiddleware took 46ms, which is more than the warning threshold of 32ms. 
+If your state or actions are very large, you may want to disable the middleware as it might cause too much of a slowdown in development mode. See https://redux-toolkit.js.org/api/getDefaultMiddleware for instructions.
+It is disabled in production builds, so you don't need to worry about that.
+[109:28:45.322] Server  LOG     ✓ Compiled in 636ms
+[109:48:12.611] Server  LOG     ✓ Compiled in 354ms
