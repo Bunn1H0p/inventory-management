@@ -2,7 +2,7 @@
 
 import { useCreateProductMutation, useGetProductsQuery } from "@/state/api";
 import { PlusCircleIcon, SearchIcon } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import Header from "@/app/(components)/Header";
 import Rating from "@/app/(components)/Rating";
@@ -26,6 +26,9 @@ function useDebouncedValue<T>(value: T, delay = 300) {
   return debounced;
 }
 
+const normalizeQuery = (s: string) =>
+  s.trim().toLowerCase().replace(/\s+/g, " "); // collapse multiple spaces
+
 const Products = () => {
   const router = useRouter();
   const pathname = usePathname();
@@ -33,51 +36,65 @@ const Products = () => {
 
   const urlSearch = searchParams.get("search") ?? "";
 
+  // ✅ What the user sees/types (NOT normalized)
   const [searchTerm, setSearchTerm] = useState(urlSearch);
 
+  // ✅ Only handling is normalized (API + URL)
+  const normalizedForHandling = useMemo(
+    () => normalizeQuery(searchTerm),
+    [searchTerm]
+  );
+
   useEffect(() => {
-    setSearchTerm(urlSearch);
-  }, [urlSearch]);
+    console.log("raw vs normalized:", {
+      raw: JSON.stringify(searchTerm),
+      normalized: JSON.stringify(normalizedForHandling),
+    });
+  }, [searchTerm, normalizedForHandling]);
 
-  const debouncedSearchTerm = useDebouncedValue(searchTerm, 300);
+  // One debounce for both API + URL updates
+  const debouncedNormalized = useDebouncedValue(normalizedForHandling, 300);
+
+  useEffect(() => {
+    console.log("debouncedNormalized:", JSON.stringify(debouncedNormalized));
+  }, [debouncedNormalized]);
+
+  const { data: products, isLoading, isError } =
+    useGetProductsQuery(debouncedNormalized);
+
   const [isModalOpen, setIsModalOpen] = useState(false);
-
-  const {
-    data: products,
-    isLoading,
-    isError,
-  } = useGetProductsQuery(debouncedSearchTerm);
-
   const [createProduct] = useCreateProductMutation();
 
   const handleCreateProduct = async (productData: ProductFormData) => {
     await createProduct(productData);
   };
 
-  const setUrlSearch = useCallback((term: string) => {
-    const params = new URLSearchParams(searchParams.toString());
-    const trimmed = term.trim();
-  
-    if (trimmed) params.set("search", trimmed);
-    else params.delete("search");
-  
-    const qs = params.toString();
-    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
-  }, [router, pathname, searchParams]);
+  const setUrlSearch = useCallback(
+    (normalizedTerm: string) => {
+      const params = new URLSearchParams(searchParams.toString());
 
-  const debouncedUrlSearch = useDebouncedValue(searchTerm, 500);
+      if (normalizedTerm) params.set("search", normalizedTerm);
+      else params.delete("search");
 
+      const qs = params.toString();
+      router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+    },
+    [router, pathname, searchParams]
+  );
+
+  // ✅ Compare normalized-to-normalized to avoid the SUNCEP/suncep infinite replace loop
   useEffect(() => {
-    if (debouncedUrlSearch.trim() !== urlSearch.trim()) {
-      setUrlSearch(debouncedUrlSearch);
+    const normalizedUrl = normalizeQuery(urlSearch);
+
+    if (debouncedNormalized !== normalizedUrl) {
+      setUrlSearch(debouncedNormalized);
     }
-  }, [debouncedUrlSearch, urlSearch, setUrlSearch]);
+  }, [debouncedNormalized, urlSearch, setUrlSearch]);
 
   const onSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
-      const trimmed = searchTerm.trim();
-      setSearchTerm(trimmed);
-      setUrlSearch(trimmed);
+      // optional: commit immediately (skip waiting for debounce)
+      setUrlSearch(normalizeQuery(searchTerm));
     }
   };
 
@@ -102,8 +119,11 @@ const Products = () => {
           <input
             className="w-full rounded-lg bg-background px-4 py-2 text-foreground placeholder:text-muted-foreground focus:outline-none"
             placeholder="Search products..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
+            value={searchTerm} // ✅ shows exactly what user typed
+            onChange={(e) => {
+              console.log("onChange raw:", JSON.stringify(e.target.value));
+              setSearchTerm(e.target.value);
+            }}
             onKeyDown={onSearchKeyDown}
           />
         </div>
@@ -130,7 +150,6 @@ const Products = () => {
             className="rounded-lg border border-border bg-background p-4 shadow"
           >
             <div className="flex flex-col items-center">
-              {/* IMAGE PLACEHOLDER */}
               <div className="mb-3 flex h-36 w-36 items-center justify-center rounded-2xl bg-accent text-muted-foreground">
                 img
               </div>
@@ -139,9 +158,7 @@ const Products = () => {
                 {product.name}
               </h3>
 
-              <p className="text-foreground">
-                ${product.price.toFixed(2)}
-              </p>
+              <p className="text-foreground">${product.price.toFixed(2)}</p>
 
               <div className="mt-1 text-sm text-muted-foreground">
                 Stock: {product.stockQuantity}
@@ -157,7 +174,6 @@ const Products = () => {
         ))}
       </div>
 
-      {/* MODAL */}
       <CreateProductModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}

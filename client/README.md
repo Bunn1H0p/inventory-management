@@ -9,7 +9,7 @@ _: implement sidenav and navbar and dark-light theme using redux
 next steps:
 - edit the create dark theme product form -  Done
 - figure out how the search bar on products page work - IP
-    implement: debouncing + url sharing (done), trimming, lowercasing, tokenizing, fuzzy matching
+    implement: debouncing + url sharing (done), trimming (done), tokenizing, fuzzy matching
     implement loading skeleton
     inspect: performance on products page
     understand: does pagination on products page help with performance?
